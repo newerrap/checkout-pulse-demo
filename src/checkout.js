@@ -7,3 +7,9 @@ function cartTotal(items) {
 }
 
 module.exports = { roundTax, cartTotal };
+
+function idempotencyKeyHeader(key) {
+  return { 'Idempotency-Key': String(key) };
+}
+
+module.exports.idempotencyKeyHeader = idempotencyKeyHeader;
