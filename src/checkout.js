@@ -15,3 +15,9 @@ function idempotencyKeyHeader(key) {
 }
 
 module.exports.idempotencyKeyHeader = idempotencyKeyHeader;
+
+function paymentRetryMetric(attempts) {
+  return { metric: 'payment_retries', value: attempts };
+}
+
+module.exports.paymentRetryMetric = paymentRetryMetric;
