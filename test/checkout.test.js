@@ -9,3 +9,9 @@ test('roundTax rounds to cents', () => {
 test('cartTotal sums price times qty', () => {
   assert.strictEqual(cartTotal([{ price: 10, qty: 2 }, { price: 5, qty: 1 }]), 25);
 });
+
+const { idempotencyKeyHeader } = require('../src/checkout');
+
+test('idempotencyKeyHeader builds header', () => {
+  assert.deepStrictEqual(idempotencyKeyHeader('abc-123'), { 'Idempotency-Key': 'abc-123' });
+});
