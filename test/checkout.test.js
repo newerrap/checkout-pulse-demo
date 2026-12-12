@@ -25,3 +25,10 @@ const { paymentRetryMetric } = require('../src/checkout');
 test('paymentRetryMetric reports attempts', () => {
   assert.deepStrictEqual(paymentRetryMetric(3), { metric: 'payment_retries', value: 3 });
 });
+
+const { checkoutErrorCopy } = require('../src/checkout');
+
+test('checkoutErrorCopy returns friendly messages', () => {
+  assert.match(checkoutErrorCopy('card_declined'), /declined/);
+  assert.match(checkoutErrorCopy('unknown'), /try again/);
+});

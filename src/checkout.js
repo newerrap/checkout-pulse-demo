@@ -21,3 +21,13 @@ function paymentRetryMetric(attempts) {
 }
 
 module.exports.paymentRetryMetric = paymentRetryMetric;
+
+function checkoutErrorCopy(code) {
+  const messages = {
+    card_declined: 'Your card was declined. Please try another payment method.',
+    timeout: 'The payment timed out. Please try again.',
+  };
+  return messages[code] || 'Something went wrong. Please try again.';
+}
+
+module.exports.checkoutErrorCopy = checkoutErrorCopy;
