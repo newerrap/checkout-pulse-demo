@@ -19,3 +19,9 @@ test('idempotencyKeyHeader builds header', () => {
 test('roundTax handles half-cent edge case', () => {
   assert.strictEqual(roundTax(10.05, 0.1), 1.01);
 });
+
+const { paymentRetryMetric } = require('../src/checkout');
+
+test('paymentRetryMetric reports attempts', () => {
+  assert.deepStrictEqual(paymentRetryMetric(3), { metric: 'payment_retries', value: 3 });
+});
