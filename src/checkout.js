@@ -1,5 +1,7 @@
 function roundTax(amount, rate) {
-  return Math.round(amount * rate * 100) / 100;
+  // Round half away from zero to avoid banker's-rounding drift on .005 cases.
+  const cents = amount * rate * 100;
+  return (cents >= 0 ? Math.floor(cents + 0.5) : Math.ceil(cents - 0.5)) / 100;
 }
 
 function cartTotal(items) {

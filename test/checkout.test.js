@@ -15,3 +15,7 @@ const { idempotencyKeyHeader } = require('../src/checkout');
 test('idempotencyKeyHeader builds header', () => {
   assert.deepStrictEqual(idempotencyKeyHeader('abc-123'), { 'Idempotency-Key': 'abc-123' });
 });
+
+test('roundTax handles half-cent edge case', () => {
+  assert.strictEqual(roundTax(10.05, 0.1), 1.01);
+});
