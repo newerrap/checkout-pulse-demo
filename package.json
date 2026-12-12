@@ -1,0 +1,7 @@
+{
+  "name": "checkout-pulse-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Codegeist 2026 Delivery Pulse demo sandbox (seed data)",
+  "scripts": { "test": "node --test" }
+}
